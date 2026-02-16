@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to my web page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div class="container">
+        <h1>Dark / Light Mode Toggle</h1>
+        <p>This page changes theme dynamically.</p>
+
+        <button id="themeToggle">
+            🌙
+        </button>
+    </div>
+    <script>
+        const toggleBtn = document.getElementById("themeToggle");
+const body = document.body;
+
+// Load saved theme on page load
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    body.classList.add("dark-mode");
+    toggleBtn.textContent = "☀️";
+}
+
+// Toggle theme on click
+toggleBtn.addEventListener("click", function () {
+
+    body.classList.toggle("dark-mode");
+
+    if (body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "☀️";
+    } else {
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "🌙";
+    }
+
+});
+    </script>
+    
+</body>
+</html>
